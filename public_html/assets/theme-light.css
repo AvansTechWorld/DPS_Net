@@ -1,0 +1,46 @@
+/* ============================================================
+   DPS Net — Light theme
+   Same role names as theme-dark.css; only the values differ.
+   Applied as the default (:root) and reasserted under
+   [data-theme="light"] so an explicit choice always wins over
+   the OS preference.
+   ============================================================ */
+
+:root,
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --bg:             #FAFAF9;
+    --surface:        #FFFFFF;
+    --surface-sunken: #F4F4F5;
+    --text:           #18181B;
+    --text-muted:     #71717A;
+    --border:         #E4E4E7;
+    --border-strong:  #D4D4D8;
+
+    --accent:            #C2410C;
+    --accent-foreground: #FFFFFF;
+    --danger:  #B91C1C;
+    --warning: #B45309;
+    --success: #15803D;
+    /* Solid danger-button fill. White text on the plain --danger
+       tone above stays >6:1 in this theme, so this is the same color;
+       it exists so the dark theme (where --danger alone would fail
+       AA for a filled button) can use a darker fill without adding
+       a tenth semantic role. */
+    --danger-strong: #B91C1C;
+
+    /* Tints — the semantic color at ~12% opacity, used as a background */
+    --accent-tint:  rgba(194, 65, 12, 0.12);
+    --danger-tint:  rgba(185, 28, 28, 0.12);
+    --warning-tint: rgba(180, 83, 9, 0.12);
+    --success-tint: rgba(21, 128, 61, 0.12);
+
+    /* Legacy hue aliases — used only by the three landing-page "how it
+       works" steps and portal-card icons (public_html/index.php), to
+       keep those three visually distinct without adding a tenth role
+       to the app's own component system. Not used anywhere else. */
+    --teal: #0F6B5C; --teal-dim: rgba(15, 107, 92, 0.12);
+    --amber: #8A5D12; --amber-dim: rgba(138, 93, 18, 0.14);
+    --slate: #3F5567; --slate-dim: rgba(63, 85, 103, 0.14);
+}

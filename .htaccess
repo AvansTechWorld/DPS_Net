@@ -1,0 +1,17 @@
+# Project-root .htaccess.
+#
+# In v2 the only directory a web server should ever be pointed at is
+# public_html/. This file is the safety net for the case where somebody
+# points Apache at the project root instead: it denies /app and /storage
+# outright and forwards everything else into public_html.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|storage|tests|docker)/ - [F,L]
+    RewriteCond %{REQUEST_URI} !^/public_html/
+    RewriteRule ^(.*)$ public_html/$1 [L]
+</IfModule>
+
+<FilesMatch "\.(sqlite|sqlite3|db|sql|log|ini|env|bak)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /citizen/
+Disallow: /analyst/
+Disallow: /partner/
+Disallow: /verify.php
+Disallow: /verify_action.php
+Allow: /

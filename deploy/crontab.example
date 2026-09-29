@@ -1,0 +1,18 @@
+# DPS Net — cron jobs
+#
+# Install with: crontab -e   (as the user that owns storage/)
+# Adjust the path if the app is deployed somewhere other than /var/www/dps-net.
+#
+# Retention sweep — anonymizes reports closed over RETENTION_MONTHS ago,
+# prunes expired rate-limit buckets. Idempotent; safe to run daily.
+0 3 * * * cd /var/www/dps-net && /usr/bin/php app/retention_sweep.php >> storage/logs/cron-retention.log 2>&1
+
+# Nightly backup (VACUUM INTO a timestamped copy under storage/backups/).
+0 2 * * * cd /var/www/dps-net && /bin/bash tools_backup.sh >> storage/logs/cron-backup.log 2>&1
+
+# Weekly restore test — proves the latest backup actually restores and
+# passes the test suite, not just that a file got written.
+0 4 * * 0 cd /var/www/dps-net && /bin/bash deploy/restore_test.sh >> storage/logs/cron-restore-test.log 2>&1
+
+# Log rotation — gzip logs older than 7 days, delete older than 30.
+30 3 * * * cd /var/www/dps-net && /usr/bin/php app/log_rotate.php >> storage/logs/cron-logrotate.log 2>&1

@@ -1,0 +1,538 @@
+{
+    "generated": "2026-09-28T04:40:40+00:00",
+    "base_url": "http:\/\/127.0.0.1:8080",
+    "php": "8.3.6",
+    "version": "2.0.0",
+    "areas": {
+        "Unit\/Program Testing": {
+            "planned": 16,
+            "passed": 16
+        },
+        "System Testing": {
+            "planned": 18,
+            "passed": 18
+        },
+        "Database\/File System Testing": {
+            "planned": 20,
+            "passed": 20
+        },
+        "Platform\/Non-functional Testing": {
+            "planned": 10,
+            "passed": 10
+        }
+    },
+    "results": [
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-01",
+            "desc": "Phone number with spaces, dashes and brackets normalises",
+            "expected": "Canonical +67570002222",
+            "actual": "+67570002222",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-02",
+            "desc": "Mixed-case domain normalises to lower case",
+            "expected": "quickcash-png.com",
+            "actual": "quickcash-png.com",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-03",
+            "desc": "Same number with and without a leading \"+\" gives ONE value",
+            "expected": "Both forms identical",
+            "actual": "a=+67570002222 b=+67570002222 c=+67570002222 d=+67570002222",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-04",
+            "desc": "Report with blank fields is rejected server-side",
+            "expected": "Rejected, nothing saved",
+            "actual": "Rejected with field errors",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-05",
+            "desc": "Normalisation works without the mbstring extension",
+            "expected": "No fatal error, correct output",
+            "actual": "quickcash-png.com|+67570002222",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-06",
+            "desc": "Escalation to an unknown partner is rejected",
+            "expected": "Rejected, no record created",
+            "actual": "Rejected",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-07",
+            "desc": "Empty triage note is not saved",
+            "expected": "Rejected with a message",
+            "actual": "Rejected",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-08",
+            "desc": "Status outside the allowed set is rejected",
+            "expected": "Rejected as invalid",
+            "actual": "Rejected",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-09",
+            "desc": "POST without a valid CSRF token is refused",
+            "expected": "HTTP 419, nothing saved",
+            "actual": "HTTP 419",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-10",
+            "desc": "Script tags in a report are rendered as text, not code",
+            "expected": "Escaped on every screen",
+            "actual": "Not rendered",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-11",
+            "desc": "SQL injection string in the National ID field fails safely",
+            "expected": "Normal failure message, no error",
+            "actual": "Handled safely",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-12",
+            "desc": "Status helpers label known values and fall back safely",
+            "expected": "Correct labels + safe default",
+            "actual": "All correct",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-13",
+            "desc": "Risk scoring rises with corroboration and loss, capped at 100",
+            "expected": "Monotonic, bounded 0-100",
+            "actual": "1rpt=22 3rpt=42 3rpt+loss=70 max=98",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-14",
+            "desc": "National IDs are masked for display",
+            "expected": "Digits hidden, format kept",
+            "actual": "PNG-ID-****-CTZ",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-15",
+            "desc": "Domain normalisation strips scheme, www, port, path",
+            "expected": "Bare host only",
+            "actual": "quickcash-png.com",
+            "pass": true
+        },
+        {
+            "area": "Unit\/Program Testing",
+            "id": "UT-16",
+            "desc": "Open-redirect attempt in the redirect helper is neutralised",
+            "expected": "Stays on-site",
+            "actual": "Absolute URL detected and rewritten",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-01",
+            "desc": "Citizen signs in with a valid SevisPass ID",
+            "expected": "Verified, public portal loads",
+            "actual": "Portal loaded under a valid session",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-02",
+            "desc": "Unknown National ID is rejected",
+            "expected": "Clear error, no session",
+            "actual": "Rejected, no session created",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-03",
+            "desc": "Anonymous request for the analyst dashboard is redirected",
+            "expected": "Sent back to the landing page",
+            "actual": "Redirected to landing",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-04",
+            "desc": "A new citizen report appears in the triage queue",
+            "expected": "Visible on the next load",
+            "actual": "Appeared in the queue",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-05",
+            "desc": "Marking Under Review cascades to the registry entry",
+            "expected": "Report and registry both update",
+            "actual": "Registry moved to Under Review, escalate option appeared",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-06",
+            "desc": "Escalation is visible only to the receiving partner",
+            "expected": "Scoped to one organisation",
+            "actual": "Visible to Digicel only",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-07",
+            "desc": "Partner status changes are recorded and visible to the analyst",
+            "expected": "Full timeline on both sides",
+            "actual": "Timeline visible to the analyst",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-08",
+            "desc": "A terminal partner outcome closes the citizen reports",
+            "expected": "Reports auto-close",
+            "actual": "Citizen sees the case closed",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-09",
+            "desc": "Analyst referral to an agency is logged and flagged",
+            "expected": "Referral recorded, target flagged",
+            "actual": "Logged and flagged",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-10",
+            "desc": "Citizen cannot reach an analyst-only action",
+            "expected": "Rejected, nothing changes",
+            "actual": "Blocked and returned to own portal",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-11",
+            "desc": "One partner cannot update another partner's case",
+            "expected": "Rejected, other case unaffected",
+            "actual": "Rejected as not in their queue",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-12",
+            "desc": "Config, schema and database cannot be fetched by URL",
+            "expected": "Every path refused",
+            "actual": "All refused",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-13",
+            "desc": "Sign-out requires POST with a token",
+            "expected": "GET sign-out does nothing",
+            "actual": "GET ignored, POST worked",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-14",
+            "desc": "Session identifier is regenerated on sign-in",
+            "expected": "New session ID issued",
+            "actual": "Identifier changed at sign-in",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-15",
+            "desc": "Escalating a target that was never reviewed is refused",
+            "expected": "Server-side rule, not just a hidden button",
+            "actual": "Refused",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-16",
+            "desc": "Deactivated SevisPass account cannot sign in",
+            "expected": "Refused with no session",
+            "actual": "Refused",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-17",
+            "desc": "Repeated failed verification is rate limited",
+            "expected": "Locked out after the threshold",
+            "actual": "Rate limit engaged, bucket reset for later tests",
+            "pass": true
+        },
+        {
+            "area": "System Testing",
+            "id": "ST-18",
+            "desc": "Verification works with JavaScript disabled",
+            "expected": "Plain form POST signs in",
+            "actual": "Redirected into the portal without JS",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-01",
+            "desc": "Create: submitting writes report, audit and registry rows",
+            "expected": "All three present",
+            "actual": "report + audit + registry all written",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-02",
+            "desc": "Read: each screen shows only the rows it should",
+            "expected": "Matches the underlying data",
+            "actual": "shown=4 expected=4 leak=no",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-03",
+            "desc": "Update: a case moves cleanly through the whole lifecycle",
+            "expected": "Every linked record updates",
+            "actual": "report=Closed target=Closed",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-04",
+            "desc": "Same number reported with and without \"+\" groups as ONE entry",
+            "expected": "One registry row, both reports closed together",
+            "actual": "registry rows=1 report_count=2",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-05",
+            "desc": "Audit trail reconstructs an escalation in the right order",
+            "expected": "Chronological and complete",
+            "actual": "3 rows in order",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-06",
+            "desc": "Unauthenticated file requests cannot retrieve citizen data",
+            "expected": "No database or schema disclosed",
+            "actual": "Nothing disclosed",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-07",
+            "desc": "Deleting the database file rebuilds it on the next request",
+            "expected": "Rebuilt with seed data intact",
+            "actual": "Rebuilt and seeded",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-08",
+            "desc": "Rebuild happens on the landing page too, not just data pages",
+            "expected": "Deterministic on any entry point",
+            "actual": "Rebuilt from the landing page, 12 tables",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-09",
+            "desc": "Foreign keys and status constraints are enforced",
+            "expected": "Invalid rows refused",
+            "actual": "fk=blocked check=blocked",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-10",
+            "desc": "A failed submission leaves no partial rows behind",
+            "expected": "Transactional integrity",
+            "actual": "reports 5->5 targets 3->3",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-11",
+            "desc": "Security events are written for authorisation failures",
+            "expected": "Event log populated",
+            "actual": "1 access_denied_role events recorded",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-12",
+            "desc": "Stored IP addresses are hashed, never held in the clear",
+            "expected": "No raw addresses in the log",
+            "actual": "3 entries checked, 0 raw addresses",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-13",
+            "desc": "Registry display string is first-seen, not last-seen",
+            "expected": "target_display unchanged after a later report uses different formatting",
+            "actual": "display stayed \"+6757753949\" across both reports",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-14",
+            "desc": "A new report against a Closed target reopens it for re-triage",
+            "expected": "targets.status back to Submitted, with an explanatory audit line",
+            "actual": "status=Submitted logged=yes",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-15",
+            "desc": "Two concurrent status updates on the same escalation cannot both apply",
+            "expected": "Exactly one write wins; the other is rejected, not silently overwritten",
+            "actual": "applied=1 final_status=Blocked\/Suspended",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-16",
+            "desc": "An analyst can reopen a case a partner Blocked\/Suspended in error",
+            "expected": "Escalation back to Under Investigation, target and its closed reports back to Under Review",
+            "actual": "escalation=Under Investigation target=Under Review report=Under Review",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "DB-17",
+            "desc": "Health check fails on a missing required table, not just a low count",
+            "expected": "A renamed\/dropped table is caught by name",
+            "actual": "status=unhealthy missing=[\"referrals\"]",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "RT-01",
+            "desc": "Retention sweep anonymizes a report closed 25 months ago",
+            "expected": "Report still exists, PII gone, still Closed",
+            "actual": "anonymized, still present, still Closed",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "RT-02",
+            "desc": "Retention sweep leaves a report closed 23 months ago untouched",
+            "expected": "PII unchanged, anonymized=0",
+            "actual": "untouched, as expected",
+            "pass": true
+        },
+        {
+            "area": "Database\/File System Testing",
+            "id": "RT-03",
+            "desc": "Retention sweep logs a security_events row for the run",
+            "expected": "event = 'retention_sweep' present",
+            "actual": "before=2 after=3",
+            "pass": true
+        },
+        {
+            "area": "Platform\/Non-functional Testing",
+            "id": "NF-01",
+            "desc": "Security response headers are present",
+            "expected": "CSP, nosniff, frame-deny, referrer policy",
+            "actual": "All present",
+            "pass": true
+        },
+        {
+            "area": "Platform\/Non-functional Testing",
+            "id": "NF-02",
+            "desc": "Session cookie is HttpOnly and SameSite",
+            "expected": "Flags set on the cookie",
+            "actual": "HttpOnly + SameSite=Lax",
+            "pass": true
+        },
+        {
+            "area": "Platform\/Non-functional Testing",
+            "id": "NF-03",
+            "desc": "Health endpoint reports service status",
+            "expected": "HTTP 200 with JSON checks",
+            "actual": "healthy, v2.0.0",
+            "pass": true
+        },
+        {
+            "area": "Platform\/Non-functional Testing",
+            "id": "NF-04",
+            "desc": "Unknown URLs return a proper 404, not a blank page",
+            "expected": "HTTP 404 with an error page",
+            "actual": "HTTP 404",
+            "pass": true
+        },
+        {
+            "area": "Platform\/Non-functional Testing",
+            "id": "NF-05",
+            "desc": "Public lookup works without signing in and hides reporters",
+            "expected": "Aggregate only",
+            "actual": "Aggregate only",
+            "pass": true
+        },
+        {
+            "area": "Platform\/Non-functional Testing",
+            "id": "NF-06",
+            "desc": "Analyst CSV export is produced and neutralises formulas",
+            "expected": "CSV with injection guard",
+            "actual": "811 bytes of CSV",
+            "pass": true
+        },
+        {
+            "area": "Platform\/Non-functional Testing",
+            "id": "NF-07",
+            "desc": "Report text over the length limit is rejected",
+            "expected": "Server-side ceiling enforced",
+            "actual": "Rejected",
+            "pass": true
+        },
+        {
+            "area": "Platform\/Non-functional Testing",
+            "id": "NF-08",
+            "desc": "Pages carry accessibility landmarks and a skip link",
+            "expected": "Skip link, main, nav, lang",
+            "actual": "Present",
+            "pass": true
+        },
+        {
+            "area": "Platform\/Non-functional Testing",
+            "id": "NF-09",
+            "desc": "No inline script, so the CSP can forbid it outright",
+            "expected": "All JS externalised",
+            "actual": "None found",
+            "pass": true
+        },
+        {
+            "area": "Platform\/Non-functional Testing",
+            "id": "NF-10",
+            "desc": "Response time for the triage queue stays under 500ms",
+            "expected": "Median under budget",
+            "actual": "median 1 ms",
+            "pass": true
+        }
+    ]
+}

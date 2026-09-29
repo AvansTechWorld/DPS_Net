@@ -1,0 +1,7 @@
+Contact: mailto:security@dps-net.gov.pg
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Policy: /privacy.php
+Acknowledgments: /privacy.php
+# Coordinated disclosure is welcomed. Please do not access, modify or
+# retain any citizen report data while testing.

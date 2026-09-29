@@ -1,0 +1,95 @@
+/* ============================================================
+   DPS Net — design tokens
+   ------------------------------------------------------------
+   Single source of truth for spacing, type, radius, borders,
+   motion and elevation. Colors are NOT here — see theme-light.css
+   and theme-dark.css, which define the same role names with
+   different values, switched by [data-theme] on <html>.
+   ============================================================ */
+
+:root {
+    /* ---- Spacing — 4px base, fixed scale, nothing else ---- */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    /* ---- Type scale — five sizes, paired line-heights ---- */
+    --text-dense: 13px;   --lh-dense: 1.4;   /* tables, log, timestamps */
+    --text-body:  14px;   --lh-body:  1.5;   /* analyst prose, forms, buttons, nav */
+    --text-citizen: 16px; --lh-citizen: 1.55;/* citizen body, mobile inputs */
+    --text-title: 20px;   --lh-title: 1.35;  /* card titles, section headings */
+    --text-page:  32px;   --lh-page:  1.2;   /* page titles only */
+
+    --weight-normal: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700; /* page title only */
+
+    /* ---- Radius — three values, each with a job ---- */
+    --radius-control: 4px;   /* inputs, badges-as-controls, small controls */
+    --radius-container: 8px; /* cards, panels, buttons */
+    --radius-pill: 999px;    /* status pills only */
+
+    /* ---- Borders — two colors (theme files), one width ---- */
+    --border-width: 1px;
+
+    /* ---- Motion — two durations, one easing ---- */
+    --motion-fast: 120ms;
+    --motion-base: 200ms;
+    --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+    /* ---- Elevation — used almost never: modals, sheets, dropdowns ---- */
+    --shadow-overlay: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-overlay-strong: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+    /* ---- Fonts — system stack, no web fonts on the citizen portal ---- */
+    --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+    /* ---- Safe areas ---- */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+
+    /* ---- Layout constants ---- */
+    --sidebar-w: 240px;
+    --content-max: 1200px;
+    --topbar-h: 56px;
+    --tab-bar-h: 56px;
+    --tabbar-h: 56px;
+}
+
+
+/* ============================================================
+   Laptop fit (14" screens)
+   ------------------------------------------------------------
+   A 14" laptop is typically 1366x768 or 1920x1080 at 125-150%
+   scaling, i.e. roughly 1280-1536 CSS px wide and only ~600-700px
+   tall once browser chrome is subtracted. Between the mobile
+   breakpoint (900px) and those sizes we shrink the scale tokens
+   instead of touching every component, so the whole app stays
+   consistent. Phones, tablets and large monitors are unaffected.
+   ============================================================ */
+@media (min-width: 901px) and (max-width: 1536px),
+       (min-width: 901px) and (max-height: 820px) {
+    :root {
+        --space-6: 20px;
+        --space-8: 24px;
+        --space-12: 32px;
+        --space-16: 40px;
+
+        --text-citizen: 15px;
+        --text-title: 18px;
+        --text-page: 26px;
+
+        --sidebar-w: 216px;
+        --content-max: 1120px;
+    }
+}
