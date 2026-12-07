@@ -391,3 +391,53 @@ function redirect($url) {
     header('Location: ' . $url);
     exit;
 }
+
+/**
+ * Convert a hex color (#RGB or #RRGGBB) to "r, g, b" (decimal) for use
+ * in rgba() CSS values. Falls back to "0, 0, 0" on bad input.
+ */
+function hex_to_rgb(string $hex): string {
+    $hex = ltrim(trim($hex), '#');
+    if (strlen($hex) === 3) {
+        $hex = $hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
+    }
+    if (strlen($hex) !== 6 || !ctype_xdigit($hex)) {
+        return '0, 0, 0';
+    }
+    return hexdec(substr($hex, 0, 2)) . ', ' . hexdec(substr($hex, 2, 2)) . ', ' . hexdec(substr($hex, 4, 2));
+}
+
+/**
+ * Inline <style> block that wires the client-config brand colors
+ * (APP_PRIMARY_COLOR / APP_ACCENT_COLOR) into the CSS custom properties,
+ * overriding the static defaults in theme-light.css / theme-dark.css.
+ * Emit right after the theme CSS <link>s in <head>.
+ */
+function client_theme_style(): string {
+    $primary = defined('APP_PRIMARY_COLOR') ? APP_PRIMARY_COLOR : '#F97316';
+    $accent  = defined('APP_ACCENT_COLOR')  ? APP_ACCENT_COLOR  : '#2563EB';
+    $prgb    = hex_to_rgb($primary);
+    $out  = "<style id=\"client-theme\">\n";
+    $out .= ":root, :root[data-theme=\"light\"] {\n";
+    $out .= "  --accent: {$primary};\n";
+    $out .= "  --accent-tint: rgba({$prgb}, 0.12);\n";
+    $out .= "  --color-primary: {$primary};\n";
+    $out .= "  --color-accent: {$accent};\n";
+    $out .= "}\n";
+    $out .= "@media (prefers-color-scheme: dark) {\n";
+    $out .= "  :root:not([data-theme=\"light\"]) {\n";
+    $out .= "    --accent: {$primary};\n";
+    $out .= "    --accent-tint: rgba({$prgb}, 0.12);\n";
+    $out .= "    --color-primary: {$primary};\n";
+    $out .= "    --color-accent: {$accent};\n";
+    $out .= "  }\n";
+    $out .= "}\n";
+    $out .= ":root[data-theme=\"dark\"] {\n";
+    $out .= "  --accent: {$primary};\n";
+    $out .= "  --accent-tint: rgba({$prgb}, 0.12);\n";
+    $out .= "  --color-primary: {$primary};\n";
+    $out .= "  --color-accent: {$accent};\n";
+    $out .= "}\n";
+    $out .= "</style>\n";
+    return $out;
+}

@@ -1,0 +1,11 @@
+# Build context hygiene for Docker/Render deployments
+.git
+.gitignore
+storage
+tests
+docs
+*.md
+.env
+.env.*
+node_modules
+.DS_Store

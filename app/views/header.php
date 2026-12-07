@@ -20,6 +20,7 @@ if ((($u['role'] ?? null) === 'analyst')) {
 <link rel="stylesheet" href="<?= h(base_path()) ?>assets/tokens.css?v=11">
 <link rel="stylesheet" href="<?= h(base_path()) ?>assets/theme-light.css?v=11">
 <link rel="stylesheet" href="<?= h(base_path()) ?>assets/theme-dark.css?v=11">
+<?= client_theme_style() ?>
 <link rel="stylesheet" href="<?= h(base_path()) ?>assets/style.css?v=11">
 <script src="<?= h(base_path()) ?>assets/theme-init.js"></script>
 </head>

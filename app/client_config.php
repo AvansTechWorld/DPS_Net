@@ -30,6 +30,8 @@ function load_client_config() {
     // Environment variable overrides for secrets
     $env_overrides = [
         'brand.app_name'        => getenv('APP_NAME'),
+        'brand.primary_color'   => getenv('APP_PRIMARY_COLOR'),
+        'brand.accent_color'    => getenv('APP_ACCENT_COLOR'),
         'brand.emergency_number'=> getenv('EMERGENCY_NUMBER'),
         'locale.timezone'       => getenv('APP_TIMEZONE'),
         'locale.currency_code'  => getenv('CURRENCY_CODE'),

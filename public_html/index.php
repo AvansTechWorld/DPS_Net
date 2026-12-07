@@ -20,6 +20,7 @@ $stat_actioned = (int)db_val("SELECT COUNT(*) FROM escalations WHERE status IN (
 <link rel="stylesheet" href="assets/tokens.css?v=11">
 <link rel="stylesheet" href="assets/theme-light.css?v=11">
 <link rel="stylesheet" href="assets/theme-dark.css?v=11">
+<?= client_theme_style() ?>
 <link rel="stylesheet" href="assets/style.css?v=11">
 <script src="assets/theme-init.js"></script>
 </head>

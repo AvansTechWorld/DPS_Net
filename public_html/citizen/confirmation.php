@@ -34,6 +34,7 @@ $page_title = 'Report submitted — DPS Net';
 <link rel="stylesheet" href="../assets/tokens.css?v=11">
 <link rel="stylesheet" href="../assets/theme-light.css?v=11">
 <link rel="stylesheet" href="../assets/theme-dark.css?v=11">
+<?= client_theme_style() ?>
 <link rel="stylesheet" href="../assets/style.css?v=11">
 <script src="../assets/theme-init.js"></script>
 </head>

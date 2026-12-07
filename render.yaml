@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: dps-net
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health.php
+    envVars:
+      - key: DPS_NET_STORAGE
+        value: /srv/dpsnet/storage
+      - key: DPS_NET_DEBUG
+        value: "0"
+      - key: APP_EDITION
+        value: core
+      - key: APP_PRIMARY_COLOR
+        value: "#F97316"
+      - key: APP_ACCENT_COLOR
+        value: "#2563EB"
+      - key: APP_TIMEZONE
+        value: Pacific/Port_Moresby
+      - key: APP_LANGUAGE
+        value: en
+      - key: DATA_RETENTION_MONTHS
+        value: "24"

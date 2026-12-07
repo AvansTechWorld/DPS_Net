@@ -87,6 +87,7 @@ $top_type = $by_type[0]['scam_type'] ?? null;
 <link rel="stylesheet" href="assets/tokens.css?v=11">
 <link rel="stylesheet" href="assets/theme-light.css?v=11">
 <link rel="stylesheet" href="assets/theme-dark.css?v=11">
+<?= client_theme_style() ?>
 <link rel="stylesheet" href="assets/style.css?v=11">
 <script src="assets/theme-init.js"></script>
 </head>
