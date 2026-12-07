@@ -217,4 +217,68 @@ INSERT INTO escalation_audit (escalation_id, actor, action, created_at) VALUES
 
 INSERT INTO partner_action_log (partner_id, escalation_id, old_status, new_status, created_at) VALUES
 ('PNG-ID-3392-PTN',1,'Received','Under Investigation',datetime('now','-1 days'));
+
+-- ---------------------------------------------------------
+-- Additional seed users (more citizens, analysts, partners)
+-- ---------------------------------------------------------
+INSERT INTO sevis_directory (national_id, full_name, role, org, active) VALUES
+('PNG-ID-0004-CTZ', 'David Kila',     'citizen', NULL, 1),
+('PNG-ID-0005-CTZ', 'Ruth Ombiga',    'citizen', NULL, 1),
+('PNG-ID-0006-CTZ', 'Thomas Nombri',  'citizen', NULL, 1),
+('PNG-ID-2048-ANL', 'Helen Kuman',    'analyst', 'DICT Cyber Coordination', 1),
+('PNG-ID-3395-PTN', 'Mark Tau',       'partner', 'Bank of South Pacific', 1),
+('PNG-ID-3396-PTN', 'Anna Koroma',    'partner', 'Telikom PNG', 1);
+
+-- ---------------------------------------------------------
+-- Additional reports (more scam variety and targets)
+-- ---------------------------------------------------------
+INSERT INTO reports (reference, citizen_id, citizen_name, target, target_display, target_type, scam_type, channel, description, amount_lost, risk_score, status, created_at, updated_at) VALUES
+('RPT-00006','PNG-ID-0003-CTZ','Mary Tovue','+67572345678','+675 7234 5678','phone','Romance Scam','Social Media','Met someone on Facebook claiming to be an overseas engineer, asked for K800 for flight tickets to PNG.',800,60,'Submitted',datetime('now','-1 days'),datetime('now','-1 days')),
+('RPT-00007','PNG-ID-0004-CTZ','David Kila','winprize-png.net','winprize-png.net','domain','Prize/Lottery Scam','SMS','Text said I won K50,000 and needed to pay K150 processing fee to claim.',150,50,'Under Review',datetime('now','-4 days'),datetime('now','-1 days')),
+('RPT-00008','PNG-ID-0005-CTZ','Ruth Ombiga','@png_quick_loans','@png_quick_loans','handle','Loan Shark','Social Media','Instagram account offering instant loans with no paperwork, then demanded upfront fees.',300,55,'Under Review',datetime('now','-6 days'),datetime('now','-2 days')),
+('RPT-00009','PNG-ID-0006-CTZ','Thomas Nombri','+67572345678','+675 7234 5678','phone','Romance Scam','Social Media','Same person contacted me on WhatsApp asking for money for a medical emergency.',400,60,'Submitted',datetime('now','-2 days'),datetime('now','-2 days')),
+('RPT-00010','PNG-ID-0001-CTZ','Joseph Kaupa','fake-bank-png.com','fake-bank-png.com','domain','Banking Fraud','Email','Email looked exactly like my bank, asked me to update my password via a link.',0,65,'Escalated',datetime('now','-15 days'),datetime('now','-3 days')),
+('RPT-00011','PNG-ID-0002-CTZ','Agnes Sine','fake-bank-png.com','fake-bank-png.com','domain','Banking Fraud','Email','Same fake bank email, I almost entered my details before I noticed the URL.',0,65,'Escalated',datetime('now','-14 days'),datetime('now','-3 days')),
+('RPT-00012','PNG-ID-0004-CTZ','David Kila','+67579998877','+675 7999 8877','phone','Job Scam','Social Media','Facebook job ad promising K2000/week data entry, asked for K200 registration fee.',200,40,'Submitted',datetime('now','-7 days'),datetime('now','-7 days'));
+
+INSERT INTO report_audit (report_id, actor, actor_role, action, note, created_at) VALUES
+(6,'Mary Tovue','citizen','Submitted report',NULL,datetime('now','-1 days')),
+(7,'David Kila','citizen','Submitted report',NULL,datetime('now','-4 days')),
+(7,'Grace Waigani','analyst','Marked Under Review',NULL,datetime('now','-1 days')),
+(8,'Ruth Ombiga','citizen','Submitted report',NULL,datetime('now','-6 days')),
+(8,'Ben Toligai','analyst','Marked Under Review',NULL,datetime('now','-2 days')),
+(9,'Thomas Nombri','citizen','Submitted report',NULL,datetime('now','-2 days')),
+(10,'Joseph Kaupa','citizen','Submitted report',NULL,datetime('now','-15 days')),
+(10,'Grace Waigani','analyst','Marked Under Review',NULL,datetime('now','-10 days')),
+(10,'Grace Waigani','analyst','Escalated to partner','Escalated to BSP Financial Group',datetime('now','-3 days')),
+(11,'Agnes Sine','citizen','Submitted report',NULL,datetime('now','-14 days')),
+(11,'Grace Waigani','analyst','Marked Under Review',NULL,datetime('now','-10 days')),
+(11,'Grace Waigani','analyst','Escalated to partner','Escalated to BSP Financial Group',datetime('now','-3 days')),
+(12,'David Kila','citizen','Submitted report',NULL,datetime('now','-7 days'));
+
+INSERT INTO targets (target, target_display, target_type, scam_type, status, report_count, risk_score, total_loss, first_seen, last_seen) VALUES
+('+67572345678','+675 7234 5678','phone','Romance Scam','Submitted',2,60,1200,datetime('now','-2 days'),datetime('now','-1 days')),
+('winprize-png.net','winprize-png.net','domain','Prize/Lottery Scam','Under Review',1,50,150,datetime('now','-4 days'),datetime('now','-1 days')),
+('@png_quick_loans','@png_quick_loans','handle','Loan Shark','Under Review',1,55,300,datetime('now','-6 days'),datetime('now','-2 days')),
+('fake-bank-png.com','fake-bank-png.com','domain','Banking Fraud','Escalated',2,65,0,datetime('now','-15 days'),datetime('now','-3 days')),
+('+67579998877','+675 7999 8877','phone','Job Scam','Submitted',1,40,200,datetime('now','-7 days'),datetime('now','-7 days'));
+
+INSERT INTO escalations (reference, target, analyst_id, analyst_name, partner_org, reason, status, created_at, updated_at) VALUES
+('ESC-00002','fake-bank-png.com','PNG-ID-2045-ANL','Grace Waigani','BSP Financial Group','Two independent reports of a phishing site impersonating a major bank. Site still live; request takedown and customer alert.', 'Under Investigation',datetime('now','-3 days'),datetime('now','-1 days'));
+
+INSERT INTO escalation_audit (escalation_id, actor, action, created_at) VALUES
+(2,'Grace Waigani','Escalated by Grace Waigani',datetime('now','-3 days')),
+(2,'Sarah Bogan','Acknowledged by Sarah Bogan',datetime('now','-2 days')),
+(2,'Sarah Bogan','Status changed to Under Investigation by Sarah Bogan',datetime('now','-1 days'));
+
+INSERT INTO partner_action_log (partner_id, escalation_id, old_status, new_status, created_at) VALUES
+('PNG-ID-3393-PTN',2,'Received','Under Investigation',datetime('now','-1 days'));
+
+INSERT INTO referrals (target, agency, analyst_id, analyst_name, reference_note, created_at) VALUES
+('+67578901122','RPNGC Cybercrime Unit','PNG-ID-2045-ANL','Grace Waigani','Investment scheme targeting multiple citizens; K500+ losses confirmed.',datetime('now','-5 days')),
+('fake-bank-png.com','PNGCERT','PNG-ID-2045-ANL','Grace Waigani','Phishing domain impersonating a bank; request takedown and public alert.',datetime('now','-3 days'));
+
+INSERT INTO security_events (event, severity, actor, ip_hash, detail, created_at) VALUES
+('login_failure','warning',NULL,'hash_demo_1','Failed sign-in for unknown ID',datetime('now','-2 days')),
+('rate_limit','info',NULL,'hash_demo_2','Login rate limit triggered',datetime('now','-1 days'));
 SQL;

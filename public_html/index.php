@@ -129,7 +129,11 @@ $stat_actioned = (int)db_val("SELECT COUNT(*) FROM escalations WHERE status IN (
     <div class="login-footer">
         <strong>DPS Net</strong> aggregates citizen reports for review. It does not make legal findings.<br>
         For emergencies, contact RPNGC on <strong><?= h(RPNGC_EMERGENCY) ?></strong>.
-        <a href="privacy.php">How your data is handled</a>
+        <a href="about.php">About</a> &middot;
+        <a href="how-it-works.php">How it works</a> &middot;
+        <a href="faq.php">FAQ</a> &middot;
+        <a href="contact.php">Contact</a> &middot;
+        <a href="privacy.php">Privacy</a>
     </div>
 </div>
 <script src="assets/theme-toggle.js"></script>
