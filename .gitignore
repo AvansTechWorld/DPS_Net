@@ -10,7 +10,8 @@ node_modules/
 
 # Storage (user data)
 storage/*.sqlite
-storage/*.sqlite-wal
+storage/*.sqlite-*
+storage/*.sqlite.testbak
 storage/*.sqlite-shm
 storage/logs/*.log
 storage/uploads/
@@ -30,6 +31,7 @@ Thumbs.db
 *.cache
 *.tmp
 .phpunit.result.cache
+tests/results.json
 
 # Docker
 docker-compose.override.yml

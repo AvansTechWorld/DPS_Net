@@ -31,6 +31,24 @@ $stat_actioned = (int)db_val("SELECT COUNT(*) FROM escalations WHERE status IN (
     <svg class="tt-icon-dark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
     <span class="tt-label">Day mode</span>
 </button>
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a class="site-wordmark" href="index.php">
+      <span class="brand-mark"><img src="assets/logo.svg" width="24" height="24" alt="" aria-hidden="true"></span>
+      <span class="site-wordmark-text">DPS Net</span>
+    </a>
+    <nav class="site-nav-links" aria-label="Site">
+      <a href="about.php">About</a>
+      <a href="how-it-works.php">How it works</a>
+      <a href="faq.php">FAQ</a>
+      <a href="contact.php">Contact</a>
+    </nav>
+    <div class="site-nav-cta">
+      <a class="btn btn-default btn-sm" href="lookup.php">Check a number</a>
+      <a class="btn btn-primary btn-sm" href="verify.php?role=citizen">Report a scam</a>
+    </div>
+  </div>
+</header>
 <div class="landing">
     <div class="landing-inner">
 
