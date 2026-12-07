@@ -26,13 +26,13 @@ header('Content-Disposition: attachment; filename="' . $filename . '"');
 header('X-Content-Type-Options: nosniff');
 
 $out = fopen('php://output', 'w');
-fputcsv($out, $head);
+fputcsv($out, $head, ',', '"', '');
 foreach ($rows as $r) {
     // Guard against CSV formula injection when the file is opened in Excel.
     $safe = array_map(function ($v) {
         $v = (string)$v;
         return preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v;
     }, array_values($r));
-    fputcsv($out, $safe);
+    fputcsv($out, $safe, ',', '"', '');
 }
 fclose($out);

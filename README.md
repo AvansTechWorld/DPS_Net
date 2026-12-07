@@ -195,7 +195,7 @@ php -S 127.0.0.1:8080 -t public_html public_html/router.php &
 php tests/run_tests.php http://127.0.0.1:8080
 ```
 
-56 tests across four areas. Unit tests call the application's functions
+64 tests across four areas. Unit tests call the application's functions
 directly; system, database and platform tests run over real HTTP with real
 sessions and cookie jars. Results are written to `tests/results.json`, and the
 runner exits non-zero if anything fails, so it can gate a build.

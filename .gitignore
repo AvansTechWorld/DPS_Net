@@ -1,0 +1,35 @@
+# Dependencies
+vendor/
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Storage (user data)
+storage/*.sqlite
+storage/*.sqlite-wal
+storage/*.sqlite-shm
+storage/logs/*.log
+storage/uploads/
+
+# Config (client-specific)
+config/client.php
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Build / cache
+*.cache
+*.tmp
+.phpunit.result.cache
+
+# Docker
+docker-compose.override.yml

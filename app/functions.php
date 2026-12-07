@@ -65,12 +65,23 @@ function utc_months_ago($months) {
 function fmt_date($dt) {
     $ts = strtotime($dt . ' UTC');
     if ($ts === false) return (string)$dt;
-    // Papua New Guinea is UTC+10 year round.
-    return gmdate('d M Y, g:i A', $ts + 10 * 3600);
+    $tz = APP_TIMEZONE;
+    try {
+        $dt_obj = new DateTime('@' . $ts);
+        $dt_obj->setTimezone(new DateTimeZone($tz));
+        return $dt_obj->format(APP_DATE_FORMAT);
+    } catch (Exception $e) {
+        // Fallback: UTC+10 (PNG default)
+        return gmdate('d M Y, g:i A', $ts + 10 * 3600);
+    }
 }
 
+function fmt_currency($amount) {
+    return APP_CURRENCY_SYMBOL . number_format((float)$amount, APP_CURRENCY_DECIMALS);
+}
+// Backward compatibility alias
 function fmt_kina($amount) {
-    return 'K' . number_format((float)$amount, 2);
+    return fmt_currency($amount);
 }
 
 // ---------------------------------------------------------
@@ -153,17 +164,12 @@ function normalize_target($raw) {
         // International access prefixes written as 00 or 011
         if (strpos($digits, '00') === 0)   $digits = substr($digits, 2);
         elseif (strpos($digits, '011') === 0) $digits = substr($digits, 3);
-        // Bare PNG local numbers (7 or 8 digits) get the country code.
-        // Guarded on NOT already starting with 675: without this, a
-        // partial/truncated number that already includes the country
-        // code -- e.g. "+675 7123", which strips to the 7-digit string
-        // "6757123" -- was mistaken for a bare local number and got 675
-        // prepended a SECOND time, corrupting the key to "+6756757123"
-        // instead of failing safe. Found via manual edge-case testing of
-        // the public lookup box, which the demo invites the audience to
-        // try with numbers of their own choosing.
-        if ((strlen($digits) === 8 || strlen($digits) === 7) && substr($digits, 0, 3) !== '675') {
-            $digits = '675' . $digits;
+        $cc = defined('APP_COUNTRY_CODE') ? APP_COUNTRY_CODE : '675';
+        $cc_len = strlen($cc);
+        // Bare local numbers (7 or 8 digits) get the country code.
+        // Guarded on NOT already starting with the country code.
+        if ((strlen($digits) === 8 || strlen($digits) === 7) && substr($digits, 0, $cc_len) !== $cc) {
+            $digits = $cc . $digits;
         }
         // The "+" is now unconditional, so a number typed with one and
         // a number typed without one produce an identical key.
@@ -189,8 +195,11 @@ function normalize_target($raw) {
 // Human-readable rendering of a canonical target.
 function display_target($canonical) {
     $canonical = (string)$canonical;
-    if (strpos($canonical, '+675') === 0 && strlen($canonical) === 12) {
-        return '+675 ' . substr($canonical, 4, 4) . ' ' . substr($canonical, 8);
+    $cc = defined('APP_COUNTRY_CODE') ? APP_COUNTRY_CODE : '675';
+    $cc_len = strlen($cc);
+    $local_len = strlen($canonical) - 1 - $cc_len; // digits after country code
+    if (strpos($canonical, '+' . $cc) === 0 && $local_len >= 7 && $local_len <= 9) {
+        return '+' . $cc . ' ' . substr($canonical, $cc_len + 1, 4) . ' ' . substr($canonical, $cc_len + 5);
     }
     return $canonical;
 }
@@ -200,7 +209,7 @@ function display_target($canonical) {
 // ordering instead of a plain first-in-first-out queue.
 // ---------------------------------------------------------
 function scam_type_weight($type) {
-    $w = [
+    $defaults = [
         'Investment Scam'            => 30,
         'Mobile Money Fraud'         => 28,
         'Identity Theft'             => 26,
@@ -210,7 +219,11 @@ function scam_type_weight($type) {
         'Romance Scam'               => 18,
         'Other'                      => 12,
     ];
-    return $w[$type] ?? 12;
+    if (function_exists('client_config')) {
+        $w = client_config('risk.scam_type_weights', $defaults);
+        return $w[$type] ?? (int) client_config('risk.default_weight', 12);
+    }
+    return $defaults[$type] ?? 12;
 }
 
 function calculate_risk_score($scam_type, $report_count, $amount_lost, $days_active = 0) {
@@ -329,24 +342,28 @@ function mask_national_id($id) {
 // Reference data
 // ---------------------------------------------------------
 function scam_types() {
-    return ['SMS Phishing', 'Mobile Money Fraud', 'Investment Scam',
-            'Social Media Impersonation', 'Identity Theft', 'Employment Scam',
-            'Romance Scam', 'Other'];
+    $defaults = ['SMS Phishing', 'Mobile Money Fraud', 'Investment Scam',
+        'Social Media Impersonation', 'Identity Theft', 'Employment Scam',
+        'Romance Scam', 'Other'];
+    return function_exists('client_config') ? client_config('reference.scam_types', $defaults) : $defaults;
 }
 
 function report_channels() {
-    return ['SMS', 'Phone Call', 'Social Media', 'Website', 'Email',
-            'Messaging App', 'In Person', 'Other'];
+    $defaults = ['SMS', 'Phone Call', 'Social Media', 'Website', 'Email',
+        'Messaging App', 'In Person', 'Other'];
+    return function_exists('client_config') ? client_config('reference.report_channels', $defaults) : $defaults;
 }
 
 function partner_orgs() {
-    return ['Digicel PNG', 'Vodafone PNG', 'Telikom PNG',
-            'BSP Financial Group', 'Bank of Papua New Guinea',
-            'Securities Commission of PNG', 'NICTA'];
+    $defaults = ['Digicel PNG', 'Vodafone PNG', 'Telikom PNG',
+        'BSP Financial Group', 'Bank of Papua New Guinea',
+        'Securities Commission of PNG', 'NICTA'];
+    return function_exists('client_config') ? client_config('reference.partner_orgs', $defaults) : $defaults;
 }
 
 function referral_agencies() {
-    return ['RPNGC Cybercrime Unit', 'PNGCERT', 'National Cyber Security Centre'];
+    $defaults = ['RPNGC Cybercrime Unit', 'PNGCERT', 'National Cyber Security Centre'];
+    return function_exists('client_config') ? client_config('reference.referral_agencies', $defaults) : $defaults;
 }
 
 // ---------------------------------------------------------

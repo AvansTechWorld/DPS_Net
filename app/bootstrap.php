@@ -38,11 +38,22 @@ set_error_handler(function ($severity, $message, $file, $line) {
     throw new ErrorException($message, 0, $severity, $file, $line);
 });
 
+require_once __DIR__ . '/client_config.php';
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/hooks.php';
+require_once __DIR__ . '/i18n.php';
+
+// Load client configuration (branding, locale, features, etc.)
+load_client_config();
+
+// Initialize i18n
+i18n_init(client_config('locale.language', 'en'));
 
 start_secure_session();
 send_security_headers();
 ensure_database_ready();
+
+do_action('app_booted');

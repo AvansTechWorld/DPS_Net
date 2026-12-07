@@ -146,7 +146,8 @@ function client_ip() {
 }
 
 function ip_hash() {
-    return substr(hash('sha256', 'dpsnet|' . client_ip()), 0, 32);
+    $salt = defined('DPS_NET') ? (client_config('security.ip_salt') ?: 'dpsnet|change-me') : 'dpsnet|change-me';
+    return substr(hash('sha256', $salt . '|' . client_ip()), 0, 32);
 }
 
 // ---------------------------------------------------------
