@@ -16,7 +16,7 @@ require APP_ROOT . '/app/views/public_header.php';
 
 <section class="hero">
   <div class="hero-inner">
-    <span class="hero-eyebrow">Papua New Guinea · Scam reporting</span>
+    <span class="hero-eyebrow">Government of Papua New Guinea · Digital Protection Service Network</span>
     <h1>Report a scam. Get it verified. Get it stopped.</h1>
     <p class="hero-lede">DPS Net is the shared platform where citizens, Triage Officers and Containment Partners (telcos, banks, regulators) work the same case — so one report becomes a pattern, and a pattern becomes action.</p>
     <div class="hero-actions">
@@ -123,7 +123,7 @@ require APP_ROOT . '/app/views/public_header.php';
       <a class="btn btn-primary" href="lookup.php">Check a number</a>
     </div>
     <div style="text-align:center; color: var(--text-muted); font-size: var(--text-dense);">
-      <a href="trends.php">See current scam trends</a> &middot; <a href="about.php">About DPS Net</a> &middot; <a href="faq.php">FAQ</a>
+      <a href="scams.php">Browse the scam register</a> &middot; <a href="trends.php">See current scam trends</a> &middot; <a href="about.php">About DPS Net</a> &middot; <a href="faq.php">FAQ</a>
     </div>
   </div>
 </section>

@@ -3,11 +3,13 @@ $page_title = $page_title ?? (APP_NAME . ' — Data Protection Service Network')
 $page_desc  = $page_desc  ?? 'DPS Net is Papua New Guinea’s shared platform for reporting scams, verifying them, and acting on them.';
 $active_page = $active_page ?? '';
 $nav_items = [
-    'home'   => ['label' => 'Home',          'href' => 'index.php'],
-    'about'  => ['label' => 'About',         'href' => 'about.php'],
-    'how'    => ['label' => 'How it works',  'href' => 'how-it-works.php'],
-    'faq'    => ['label' => 'FAQ',           'href' => 'faq.php'],
-    'contact'=> ['label' => 'Contact',       'href' => 'contact.php'],
+    'home'    => ['label' => 'Home',            'href' => 'index.php'],
+    'about'   => ['label' => 'About',           'href' => 'about.php'],
+    'how'     => ['label' => 'How it works',    'href' => 'how-it-works.php'],
+    'scams'   => ['label' => 'Scam register',  'href' => 'scams.php'],
+    'trends'  => ['label' => 'Trends',         'href' => 'trends.php'],
+    'faq'     => ['label' => 'FAQ',            'href' => 'faq.php'],
+    'contact' => ['label' => 'Contact',        'href' => 'contact.php'],
 ];
 ?>
 <!doctype html>

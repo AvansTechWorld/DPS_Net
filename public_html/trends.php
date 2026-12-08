@@ -76,31 +76,13 @@ function share_pct($n, $total) {
 $period_label = month_label($monthly[0]['ym']) . ' – ' . month_label($monthly[5]['ym']) . ' ' . gmdate('Y');
 $top_type = $by_type[0]['scam_type'] ?? null;
 ?>
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scam trends — DPS Net</title>
-<meta name="description" content="Aggregate scam-reporting trends from DPS Net: no individual reporter or target detail beyond what is already public via the lookup tool.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/tokens.css?v=11">
-<link rel="stylesheet" href="assets/theme-light.css?v=11">
-<link rel="stylesheet" href="assets/theme-dark.css?v=11">
-<?= client_theme_style() ?>
-<link rel="stylesheet" href="assets/style.css?v=11">
-<script src="assets/theme-init.js"></script>
-</head>
-<body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<button type="button" class="theme-toggle floating" id="theme-toggle" aria-pressed="false" aria-label="Switch to Night mode">
-    <svg class="tt-icon-light" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-    <svg class="tt-icon-dark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-    <span class="tt-label">Day mode</span>
-</button>
+<?php
+$page_title = 'Scam trends — DPS Net';
+$active_page = 'trends';
+require APP_ROOT . '/app/views/public_header.php';
+?>
 
 <div class="trends-page">
-  <a class="back-link" href="index.php">&larr; Back to DPS Net</a>
 
   <header class="tr-head">
       <div>
@@ -250,10 +232,5 @@ $top_type = $by_type[0]['scam_type'] ?? null;
       <a href="verify.php?role=citizen">file a report</a> so others can be warned.
   </div>
 
-  <div class="login-footer">
-      <strong>DPS Net</strong> &middot; <a href="lookup.php">Check a specific number or website</a> &middot; <a href="privacy.php">How your data is handled</a>
-  </div>
 </div>
-<script src="assets/theme-toggle.js"></script>
-</body>
-</html>
+<?php require APP_ROOT . '/app/views/public_footer.php'; ?>

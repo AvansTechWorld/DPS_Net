@@ -38,8 +38,8 @@ define('APP_EDITION',  $_client_cfg['edition'] ?? 'core');
 
 // Brand assets
 define('APP_LOGO',       $_brand['logo']             ?? 'assets/logo.svg');
-define('APP_PRIMARY_COLOR', getenv('APP_PRIMARY_COLOR') ?: ($_brand['primary_color'] ?? '#F97316'));
-define('APP_ACCENT_COLOR',  getenv('APP_ACCENT_COLOR')  ?: ($_brand['accent_color']  ?? '#2563EB'));
+define('APP_PRIMARY_COLOR', getenv('APP_PRIMARY_COLOR') ?: ($_brand['primary_color'] ?? '#1D4E89'));
+define('APP_ACCENT_COLOR',  getenv('APP_ACCENT_COLOR')  ?: ($_brand['accent_color']  ?? '#C9A227'));
 define('APP_TAGLINE',      $_brand['tagline']         ?? 'Report a scam, get it verified, get it stopped');
 define('APP_COPYRIGHT',    $_brand['copyright']       ?? 'DPS Net');
 

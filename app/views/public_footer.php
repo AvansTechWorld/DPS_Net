@@ -16,9 +16,9 @@
         <a href="<?= h(base_path()) ?>index.php">Home</a>
         <a href="<?= h(base_path()) ?>about.php">About</a>
         <a href="<?= h(base_path()) ?>how-it-works.php">How it works</a>
-        <a href="<?= h(base_path()) ?>faq.php">FAQ</a>
-        <a href="<?= h(base_path()) ?>lookup.php">Check a number</a>
+        <a href="<?= h(base_path()) ?>scams.php">Scam register</a>
         <a href="<?= h(base_path()) ?>trends.php">Scam trends</a>
+        <a href="<?= h(base_path()) ?>lookup.php">Check a number</a>
       </nav>
       <nav class="site-footer-col" aria-label="Support">
         <h4>Support</h4>

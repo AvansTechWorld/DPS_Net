@@ -414,8 +414,8 @@ function hex_to_rgb(string $hex): string {
  * Emit right after the theme CSS <link>s in <head>.
  */
 function client_theme_style(): string {
-    $primary = defined('APP_PRIMARY_COLOR') ? APP_PRIMARY_COLOR : '#F97316';
-    $accent  = defined('APP_ACCENT_COLOR')  ? APP_ACCENT_COLOR  : '#2563EB';
+    $primary = defined('APP_PRIMARY_COLOR') ? APP_PRIMARY_COLOR : '#1D4E89';
+    $accent  = defined('APP_ACCENT_COLOR')  ? APP_ACCENT_COLOR  : '#C9A227';
     $prgb    = hex_to_rgb($primary);
     $out  = "<style id=\"client-theme\">\n";
     $out .= ":root, :root[data-theme=\"light\"] {\n";

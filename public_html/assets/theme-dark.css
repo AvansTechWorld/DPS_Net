@@ -10,22 +10,22 @@
     :root:not([data-theme="light"]) {
         color-scheme: dark;
 
-        --bg:             #0B0B0D;
-        --surface:        #141417;
-        --surface-sunken: #0F0F11;
-        --text:           #E4E4E7;
-        --text-muted:     #A1A1AA;
-        --border:         #27272A;
-        --border-strong:  #3F3F46;
+        --bg:             #0D1117;
+        --surface:        #161B22;
+        --surface-sunken: #0D1117;
+        --text:           #E6EDF3;
+        --text-muted:     #8B949E;
+        --border:         #30363D;
+        --border-strong:  #484F58;
 
-        --accent:            #F97316;
-        --accent-foreground: #0B0B0D;
+        --accent:            #4A90D9;
+        --accent-foreground: #0D1117;
         --danger:  #EF4444;
         --warning: #F59E0B;
         --success: #22C55E;
         --danger-strong: #C13333;
 
-        --accent-tint:  rgba(249, 115, 22, 0.12);
+        --accent-tint:  rgba(74, 144, 217, 0.14);
         --danger-tint:  rgba(239, 68, 68, 0.12);
         --warning-tint: rgba(245, 158, 11, 0.12);
         --success-tint: rgba(34, 197, 94, 0.12);
@@ -39,22 +39,22 @@
 :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --bg:             #0B0B0D;
-    --surface:        #141417;
-    --surface-sunken: #0F0F11;
-    --text:           #E4E4E7;
-    --text-muted:     #A1A1AA;
-    --border:         #27272A;
-    --border-strong:  #3F3F46;
+    --bg:             #0D1117;
+    --surface:        #161B22;
+    --surface-sunken: #0D1117;
+    --text:           #E6EDF3;
+    --text-muted:     #8B949E;
+    --border:         #30363D;
+    --border-strong:  #484F58;
 
-    --accent:            #F97316;
-    --accent-foreground: #0B0B0D;
+    --accent:            #4A90D9;
+    --accent-foreground: #0D1117;
     --danger:  #EF4444;
     --warning: #F59E0B;
     --success: #22C55E;
     --danger-strong: #C13333;
 
-    --accent-tint:  rgba(249, 115, 22, 0.12);
+    --accent-tint:  rgba(74, 144, 217, 0.14);
     --danger-tint:  rgba(239, 68, 68, 0.12);
     --warning-tint: rgba(245, 158, 11, 0.12);
     --success-tint: rgba(34, 197, 94, 0.12);

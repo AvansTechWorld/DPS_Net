@@ -20,7 +20,8 @@
         chip.addEventListener('click', function () {
             var input = document.getElementById('national_id');
             input.value = chip.getAttribute('data-id');
-            input.focus();
+            // Fill the credential without focusing the field, so tapping
+            // a chip on a phone does not pop the on-screen keyboard.
         });
     });
 

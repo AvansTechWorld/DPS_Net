@@ -10,15 +10,15 @@
 :root[data-theme="light"] {
     color-scheme: light;
 
-    --bg:             #FAFAF9;
+    --bg:             #F4F6F9;
     --surface:        #FFFFFF;
-    --surface-sunken: #F4F4F5;
-    --text:           #18181B;
-    --text-muted:     #71717A;
-    --border:         #E4E4E7;
-    --border-strong:  #D4D4D8;
+    --surface-sunken: #EAF0F7;
+    --text:           #1A2332;
+    --text-muted:     #5B6B82;
+    --border:         #D3DBE6;
+    --border-strong:  #B4C0D0;
 
-    --accent:            #C2410C;
+    --accent:            #1D4E89;
     --accent-foreground: #FFFFFF;
     --danger:  #B91C1C;
     --warning: #B45309;
@@ -31,7 +31,7 @@
     --danger-strong: #B91C1C;
 
     /* Tints — the semantic color at ~12% opacity, used as a background */
-    --accent-tint:  rgba(194, 65, 12, 0.12);
+    --accent-tint:  rgba(29, 78, 137, 0.12);
     --danger-tint:  rgba(185, 28, 28, 0.12);
     --warning-tint: rgba(180, 83, 9, 0.12);
     --success-tint: rgba(21, 128, 61, 0.12);
