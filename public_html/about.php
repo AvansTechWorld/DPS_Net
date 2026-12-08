@@ -1,6 +1,7 @@
 <?php
 require_once dirname(__DIR__) . '/app/bootstrap.php';
 $page_title = 'About DPS Net — Data Protection Service Network';
+$active_page = 'about';
 require APP_ROOT . '/app/views/public_header.php';
 ?>
 <article class="site-content">
